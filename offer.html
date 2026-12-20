@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Коммерческое предложение — сайт кафе «Любимый»</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --surface: #FFFFFF;
+      --dark: #1F242D;
+      --muted: #5C6470;
+      --accent: #B84A39;
+      --accent-dark: #933526;
+      --gold: #D99B43;
+      --teal: #2A6F77;
+      --green: #4F7942;
+      --border: #E8DFD3;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(31, 36, 45, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+    .ornament-bar {
+      height: 6px;
+      background: repeating-linear-gradient(90deg, var(--teal) 0 16px, var(--gold) 16px 26px, var(--accent) 26px 42px, var(--bg) 42px 48px);
+    }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+
+    header { padding: 28px 0 8px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: conic-gradient(var(--teal), var(--accent), var(--gold), var(--green), var(--teal));
+      display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 13px; flex-shrink: 0;
+    }
+    .brand-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; line-height: 1.1; }
+    .brand-sub { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; }
+
+    .hero { padding: 26px 0 10px; }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 6vw, 40px);
+      line-height: 1.15; margin-bottom: 10px;
+    }
+    .hero p { color: var(--muted); max-width: 640px; }
+    .hero .date { display: inline-block; margin-top: 12px; font-size: 12.5px; color: var(--muted); background: var(--surface); border: 1px solid var(--border); padding: 5px 12px; border-radius: 99px; }
+
+    .cards { display: grid; grid-template-columns: 1fr; gap: 14px; padding: 22px 0; }
+    @media (min-width: 700px) { .cards { grid-template-columns: 1fr 1fr; gap: 18px; } }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 12px; position: relative;
+    }
+    .card.optional { border: 2px dashed var(--gold); }
+    .card-num {
+      width: 34px; height: 34px; border-radius: 10px; background: #F7EDE2;
+      color: var(--accent); display: grid; place-items: center; font-weight: 800; font-size: 15px;
+    }
+    .card h2 { font-size: 18px; line-height: 1.25; }
+    .price { font-size: 26px; font-weight: 800; color: var(--accent); line-height: 1.1; }
+    .price small { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-top: 3px; }
+    .badge-opt {
+      position: absolute; top: 18px; right: 18px;
+      background: #FFF1DB; color: #8A5A12; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em; padding: 4px 10px; border-radius: 99px;
+    }
+    .card ul { list-style: none; display: grid; gap: 8px; }
+    .card li { padding-left: 26px; position: relative; font-size: 14px; color: var(--dark); }
+    .card li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--green); font-weight: 800; }
+    .card li.muted { color: var(--muted); }
+    .card li.muted::before { content: "•"; color: var(--gold); }
+    .card .note { font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; margin-top: auto; }
+
+    .total {
+      background: var(--dark); color: #fff; border-radius: var(--radius);
+      padding: 24px; margin: 6px 0 18px; box-shadow: var(--shadow);
+    }
+    .total h2 { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 14px; }
+    .total table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    .total td { padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .total td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+    .total tr.sum td { border-bottom: none; font-size: 17px; font-weight: 800; color: var(--gold); padding-top: 14px; }
+    .total tr.opt td { color: #C9D0DA; }
+    .total .sub { font-size: 12.5px; color: #C9D0DA; margin-top: 12px; }
+
+    .warn {
+      background: #FFF6E8; border: 1px solid #F0DDBB; border-radius: var(--radius);
+      padding: 18px 20px; font-size: 14px; margin-bottom: 18px;
+    }
+    .warn strong { color: #8A5A12; }
+
+    .steps { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 26px; }
+    @media (min-width: 700px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+    .step {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; font-size: 13.5px;
+    }
+    .step b { display: block; color: var(--teal); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+
+    .print-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent); color: #fff; border: none; border-radius: 12px;
+      padding: 12px 20px; font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 26px;
+    }
+    .print-btn:hover { background: var(--accent-dark); }
+
+    footer { border-top: 1px solid var(--border); padding: 18px 0 30px; font-size: 12.5px; color: var(--muted); }
+
+    @media print {
+      body { background: #fff; font-size: 12px; }
+      .print-btn, .ornament-bar { display: none; }
+      .card, .total { box-shadow: none; break-inside: avoid; }
+      .total { background: #fff; color: var(--dark); border: 2px solid var(--dark); }
+      .total td { border-color: var(--border); }
+      .total tr.sum td { color: var(--accent); }
+      .total .sub, .total tr.opt td { color: var(--muted); }
+      header { padding-top: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="ornament-bar"></div>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="brand-mark">AZ</div>
+      <div>
+        <div class="brand-title">Кафе «Любимый»</div>
+        <div class="brand-sub">Российский просп., 6А · Санкт-Петербург</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1>Коммерческое предложение<br>на сайт кафе</h1>
+    <p>Сайт с меню, фото и контактами + размещение в интернете. Ниже — что входит в каждую позицию, сколько это стоит и что делаем мы, а что потребуется от вас.</p>
+    <span class="date">Предложение от 20 декабря 2026 г.</span>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-num">1</div>
+      <h2>Сайт кафе</h2>
+      <div class="price">3 500 ₽ <small>единоразово</small></div>
+      <ul>
+        <li>Одностраничный сайт: меню с категориями и поиском (60+ блюд с ценами), фотогалерея, контакты, карта проезда</li>
+        <li>Мобильная версия — удобно открывать с телефона</li>
+        <li>Кнопки «Позвонить», «Маршрут», «Меню» — связь с вами в один клик</li>
+        <li>Блок о банкетах, праздниках, днях рождения и свадьбах</li>
+        <li>Подготовка для поисковиков: заголовки, описание, разметка «Ресторан»</li>
+        <li>Правки по вашим замечаниям перед сдачей</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-num">2</div>
+      <h2>Хостинг</h2>
+      <div class="price">1 000 ₽ <small>в месяц · оплата провайдеру, не наша комиссия</small></div>
+      <ul>
+        <li>Сайт живёт в интернете и открывается у клиентов круглосуточно</li>
+        <li>SSL-сертификат — безопасное соединение (https)</li>
+        <li>Мы всё зарегистрируем и настроим сами</li>
+      </ul>
+      <div class="note">От вас — только оплата. Продление — каждый месяц.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-num">3</div>
+      <h2>Домен — покупаете сами</h2>
+      <div class="price">~200–1000 ₽ <small>в год · оплата регистратору напрямую</small></div>
+      <ul>
+        <li>Адрес сайта, например <b>cafe-lubimiy.ru</b></li>
+        <li>Покупаете самостоятельно у любого регистратора: Reg.ru, Timeweb, Beget и др.</li>
+        <li>Домен сразу оформляется на вас — адрес сайта навсегда ваш</li>
+        <li>Мы подскажем, где и какой купить, и сами привяжем его к сайту</li>
+      </ul>
+      <div class="note">От вас — только покупка в личном кабинете регистратора.</div>
+    </div>
+
+    <div class="card optional">
+      <span class="badge-opt">По желанию</span>
+      <div class="card-num">4</div>
+      <h2>Продвижение в Яндексе и Google</h2>
+      <div class="price">1 500 ₽ <small>единоразово</small></div>
+      <ul>
+        <li>Добавление сайта в Яндекс Вебмастер и Google Search Console, подтверждение прав</li>
+        <li>Файлы для поисковиков (robots.txt, sitemap.xml), отправка на индексацию</li>
+        <li>Карточка кафе на Яндекс Картах и Google Картах: фото, часы, меню, ссылка на сайт — главный источник клиентов для кафе</li>
+        <li>Счётчик посещений: видно, сколько людей заходит и нажимает «Позвонить»</li>
+      </ul>
+      <div class="note">Результат: кафе находят в поиске и на Картах. Появление в поиске — от нескольких дней до пары недель.</div>
+    </div>
+
+    <div class="card optional">
+      <span class="badge-opt">По желанию</span>
+      <div class="card-num">5</div>
+      <h2>Разовое обновление сайта</h2>
+      <div class="price">500 ₽ <small>за одно обновление</small></div>
+      <ul>
+        <li>Обновим меню, цены, фото, тексты или часы работы</li>
+        <li>Добавим акции, новые блюда или блок о мероприятиях</li>
+        <li>Внесём правки и проверим, что всё отображается корректно</li>
+      </ul>
+      <div class="note">Заказываете, когда нужно что-то поменять — без абонентской платы.</div>
+    </div>
+  </div>
+
+  <div class="total">
+    <h2>💰 Итого</h2>
+    <table>
+      <tr><td>Сайт (разово)</td><td>3 500 ₽</td></tr>
+      <tr><td>Хостинг (первый месяц)</td><td>1 000 ₽</td></tr>
+      <tr class="sum"><td>Запуск сайта (первый месяц)</td><td>4 500 ₽</td></tr>
+      <tr><td>Хостинг далее</td><td>1 000 ₽/мес</td></tr>
+      <tr class="opt"><td>Домен (в год, покупаете сами)</td><td>~200–1000 ₽</td></tr>
+      <tr class="opt"><td>Продвижение в Яндексе и Google (по желанию, разово)</td><td>+ 1 500 ₽</td></tr>
+      <tr class="opt"><td>Разовое обновление сайта (по желанию)</td><td>+ 500 ₽</td></tr>
+      <tr class="sum"><td>Полный пакет с продвижением (первый месяц)</td><td>6 000 ₽ + домен</td></tr>
+    </table>
+    <div class="sub">Добавление сайта в Яндекс и Google — бесплатное, никому платить за это не нужно. Регулярные платежи: хостинг 1 000 ₽/мес и домен ~200–1000 ₽/год.</div>
+  </div>
+
+  <div class="warn">
+    ⚠️ <strong>Что потребуется от вас лично:</strong> купить домен и подтвердить права на карточку кафе в Картах — придёт звонок или СМС на номер кафе. Это требование Яндекса и Google, подтвердить может только владелец. Всё остальное делаем мы.
+  </div>
+
+  <div class="steps">
+    <div class="step"><b>Шаг 1</b>Вы подтверждаете пакет: «запуск» или «запуск + продвижение»</div>
+    <div class="step"><b>Шаг 2</b>Покупаете домен (подскажем где) и оплачиваете хостинг</div>
+    <div class="step"><b>Шаг 3</b>Мы выкладываем сайт, добавляем в поиск и Карты, передаём все доступы</div>
+  </div>
+
+  <button class="print-btn" onclick="window.print()">🖨 Распечатать / сохранить в PDF</button>
+
+  <footer>
+    © <span id="year"></span> · Подготовлено для владельца кафе «Любимый», Санкт-Петербург, Российский просп., 6А
+  </footer>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
